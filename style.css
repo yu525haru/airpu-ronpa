@@ -91,6 +91,8 @@ footer button:active,dialog button:active,#results button:active{transform:trans
 #reason span{background:var(--ink);font-size:17px;color:white;padding:2px 7px;letter-spacing:0;animation:payoff .23s .21s both}
 .hot #reason span{background:#6225ce}
 .bad #reason b{font:bold clamp(12px,3.6vw,16px)/2.1 sans-serif;letter-spacing:0;margin-top:-15px;padding:0 8px}
+/* 画面振動ではページのスクロール領域を広げない。 */
+body:has(>main.shake,>main.thump){overflow:hidden}
 .shake{animation:shake .21s}
 .thump{animation:thump .24s}
 .shard{position:absolute;pointer-events:none;z-index:4;width:13px;height:22px;clip-path:polygon(0 0,100% 22%,35% 100%);animation:burst .41s cubic-bezier(.08,.65,.27,1) forwards}
