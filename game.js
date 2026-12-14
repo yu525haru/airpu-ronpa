@@ -53,7 +53,7 @@ $('#auto').onclick=()=>{
 };
 function initAudio(){
  try{
-  audio ??= new AudioContext();
+  audio ??= new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});
   if(audio.state==='suspended') audio.resume().catch(()=>{});
  }catch{}
 }
@@ -67,6 +67,65 @@ function tone(hz,end,length,delay=0,type='sine'){
  gain.gain.exponentialRampToValueAtTime(.0001,t+length);
  osc.connect(gain).connect(audio.destination);
  osc.start(t);osc.stop(t+length);
+}
+// タップ → ヒットストップ解除 → 得点の順で、音を一つの時計に予約する。
+const hitStop=85;
+let noiseBuffer;
+function hitSound(lie,combo){
+ if(muted)return;
+ initAudio();
+ if(!audio)return;
+ try{
+  const now=audio.currentTime,impact=hitStop/1000;
+  const step=Math.min(combo-1,5);
+  const root=(lie?293.66:392)*2**([0,2,4,5,7,9][step]/12);
+  function play(source,delay,length,level,attack=.003){
+   const t=now+delay,amp=audio.createGain();
+   amp.gain.setValueAtTime(0,t);
+   amp.gain.linearRampToValueAtTime(level,t+attack);
+   amp.gain.exponentialRampToValueAtTime(.0001,t+length);
+   source.connect(amp).connect(audio.destination);
+   source.start(t);source.stop(t+length);
+  }
+  function note(type,from,to,delay,length,level,slide=.035){
+   const osc=audio.createOscillator();
+   osc.type=type;
+   osc.frequency.setValueAtTime(from,now+delay);
+   osc.frequency.exponentialRampToValueAtTime(to,now+delay+slide);
+   play(osc,delay,length,level);
+  }
+  if(!noiseBuffer){
+   noiseBuffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*.16),audio.sampleRate);
+   const samples=noiseBuffer.getChannelData(0);
+   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+  }
+  function crack(delay,level){
+   const snap=audio.createBufferSource();
+   snap.buffer=noiseBuffer;
+   play(snap,delay,.135,level,.001);
+  }
+  crack(0,.12);
+  if(lie){
+   note('triangle',650,145,0,.18,.26);
+   note('sine',215,87,0,.19,.22);
+  }else{
+   note('triangle',430,1680,0,.18,.15,.075);
+   note('sine',990,1980,.035,.12,.08,.054);
+  }
+  crack(impact,.19);
+  note('sine',lie?260:330,lie?58:76,impact,.36,.35,.073);
+  note('triangle',lie?480:750,lie?122:184,impact,.21,.19,.048);
+  // 嘘は二打目で和音、エアプは上昇音。コンボで音階と余韻を足す。
+  const notes=lie?[[0,1],[0,1.5],[.103,2]]:[[0,1],[.053,1.5],[.104,2]];
+  if(combo>=2)notes.push([.159,2.5]);
+  if(combo>=4)notes.push([.212,3]);
+  for(const [offset,ratio] of notes){
+   const f=root*ratio,t=impact+.012+offset;
+   note('triangle',f*.98,f,t,.34,.106/Math.sqrt(ratio),.009);
+   note('sine',f*2,f*2,t,.22,.036/ratio);
+   note('sine',f,f,t+.098,.27,.027/ratio);
+  }
+ }catch{ /* 効果音が使えない端末でも判定は進める */ }
 }
 $('#sound').onclick=()=>{
  muted=!muted;$('#sound').setAttribute('aria-pressed',String(!muted));
@@ -207,57 +266,67 @@ function advance(auto=false){
  if(rows.length>10){const first=rows.shift();expire(first);first.node.remove()}
  refresh();schedule();
 }
-function burst(button){
+function burst(button,lie,combo){
  const b=button.getBoundingClientRect(),m=$('main').getBoundingClientRect();
- for(let i=0;i<18;i++){
-  const s=document.createElement('i'),ang=i*Math.PI/9;
+ const count=14+Math.min(combo,5)*3;
+ for(let i=0;i<count;i++){
+  const s=document.createElement('i'),ang=i*Math.PI*2/count;
   s.className='shard';
   s.style.left=b.left-m.left+b.width/2+'px';s.style.top=b.top-m.top+b.height/2+'px';
-  s.style.setProperty('--x',Math.cos(ang)*(110+i*6)+'px');
-  s.style.setProperty('--y',Math.sin(ang)*135+'px');
-  if(i%2)s.style.background='white';
+  const distance=88+(i*53)%160;
+  s.style.setProperty('--x',Math.cos(ang)*distance+'px');
+  s.style.setProperty('--y',Math.sin(ang)*distance+'px');
+  s.style.background=i%3===0?'white':lie?'#5ff3ff':'var(--lime)';
   $('main').append(s);s.onanimationend=()=>s.remove();
  }
- button.animate([{transform:'scale(1.08)'},{transform:'scale(.1)',opacity:0},{opacity:0},{opacity:1}],440);
+ button.animate([{transform:'scale(1.1)'},{transform:'scale(.1)',opacity:0},{opacity:0},{opacity:1}],360);
 }
 function judge(r){
  if(phase!=='play'||dialog.open||!available(r))return;
  clearTimeout(clock);phase='effect';r.done=true;
  next.disabled=true;$('#settings').disabled=true;
  const ok=!!r.answer,lie=r.kind==='lie',fx=$('#effect'),reason=$('#reason');
- fx.className=ok?(lie?'lie':''):'bad';
+ const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ fx.className=ok?(lie?'lie':'air'):'bad';
  $('#banner').textContent=ok?(lie?'嘘乙！':'エアプ乙！'):'お前がエアプ';
  const label=document.createElement('b');
  if(ok){
   stats.hits++;stats.combo++;stats.best=Math.max(stats.best,stats.combo);
   const points=1000+200*(stats.combo-1);
   stats.score+=points;
-  label.textContent='+'+points+(stats.combo>1?'　'+stats.combo+' COMBO':'');
+  hitSound(lie,stats.combo);
+  if(stats.combo>=3)fx.classList.add('hot');
+  label.textContent='+'+points;
+  if(stats.combo>1){
+   const chain=document.createElement('span');
+   chain.textContent=stats.combo+' COMBO';
+   label.append(chain);
+  }
   reason.replaceChildren(label,r.answer);
-  const pitch=(lie?460:620)*Math.pow(2,Math.min(stats.combo-1,7)/12);
-  tone(220,40,.25,0,'sawtooth');tone(pitch,pitch*2,.2,.11,'triangle');tone(pitch*2,pitch*2.5,.32,.21);
-  if(stats.combo>1)tone(pitch*2.5,pitch*3,.24,.29,'triangle');
  }else{
   stats.wrong++;stats.combo=0;stats.life--;
   label.textContent=names[r.who]+'　信用度 −1';
   reason.replaceChildren(label,members[r.who].counter);
   tone(250,76,.45,0,'square');
  }
- r.button.style.transform='scale(.94)';
+ if(!reduced)r.button.style.transform='scale(.94)';
+ if(ok)r.button.style.background=lie?'#5ff3ff':'var(--lime)';
  setTimeout(()=>{
-  r.button.style.transform='';
+  r.button.style.transform='';r.button.style.background='';
   r.node.classList.add(ok?'hit':'wrong');
-  if(ok){
-   burst(r.button);
-   $('#score').animate([{color:'#cdff46',scale:'1.28'},{color:'white',scale:'1'}],420);
+  if(ok&&lie)r.node.classList.add('lie');
+  if(ok&&!reduced){
+   burst(r.button,lie,stats.combo);
+   $('#score').animate([{color:lie?'#5ff3ff':'#cdff46',scale:'1.28'},{color:'white',scale:'1'}],420);
   }
-  $('main').classList.add('shake');fx.hidden=false;hud();
+  if(!reduced)$('main').classList.add(lie&&ok?'thump':'shake');
+  fx.hidden=false;hud();
   setTimeout(()=>{
-   $('main').classList.remove('shake');fx.hidden=true;$('#settings').disabled=false;
+   $('main').classList.remove('shake','thump');fx.hidden=true;$('#settings').disabled=false;
    if(stats.life===0)return finish();
    phase='play';refresh();schedule();
   },Number($('#duration').value)*1000);
- },110);
+ },hitStop);
 }
 function finish(){
  clearTimeout(clock);phase='end';
