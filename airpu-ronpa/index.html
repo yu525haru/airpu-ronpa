@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>エアプ論破！｜インターネット老人会</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<aside>
+ <div class="logo" aria-label="エアプ論破！">
+ <svg viewBox="0 0 400 270" aria-hidden="true">
+ <path fill="#9563ff" stroke="#151129" stroke-width="6" d="M42 38L349 23 323 182 147 211 70 260 76 213 10 220Z"/>
+ <path fill="#ccff42" d="M316 67L319 4 335 47 390 16 352 72 394 88 327 92Z"/>
+ <g transform="translate(28 124) skewX(-13) rotate(-5)" stroke-linejoin="round" stroke="#151129" stroke-width="16" paint-order="stroke fill" font-size="98" letter-spacing="-8">
+ <text x="0" y="0" fill="white">エアプ</text>
+ <text x="54" y="106" fill="#ccff42" font-size="113">論破!</text>
+ </g>
+ <path fill="#fff" stroke="#151129" stroke-width="6" d="M319 171L391 204 363 211 376 236 355 246 342 219 323 240Z"/>
+ </svg></div>
+ <div class="pitch">その発言、<em>エアプ</em>だろ。</div>
+ <p>知ったかぶりを見抜いたら、<br>吹き出しをタップして論破しよう。</p>
+</aside>
+<main>
+<header>
+ <button id="members" aria-label="インターネット老人会のメンバー紹介">インターネット老人会 <span>⌄</span></button>
+ <button id="sound" aria-label="効果音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/><path id="slash" d="M2 2L22 22"/></svg></button>
+ <button id="settings" aria-label="デバッグ設定"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg></button>
+</header>
+<div class="hud">
+ <div>スコア<b id="score">000000</b></div>
+ <div>コンボ<b id="combo">0</b></div>
+ <div>信用度<b id="life"></b></div>
+</div>
+<section id="stage">
+ <div id="feed"><div id="lines"></div></div>
+ <div id="typing"></div>
+</section>
+<footer><div id="hint"></div><div class="controls"><button id="auto" hidden aria-pressed="true">自動 ON</button><button id="next"></button></div></footer>
+<div id="effect" hidden><div id="banner"></div><div id="reason"></div></div>
+<div id="results" hidden></div>
+<dialog>
+ <form method="dialog" id="profiles" hidden>
+  <h2>インターネット老人会</h2>
+  <p>アニソン研究会の同窓会用グループ。日程が決まったあとも、なぜかこの3人だけ毎晩いる。</p>
+  <div id="roster"></div>
+  <button>チャットに戻る</button>
+ </form>
+ <form method="dialog" id="tuning">
+ <h2>デバッグ設定</h2>
+ <label>チャット速度<select id="speed"></select></label>
+ <label>論破できる直近の発言数<select id="limit"></select></label>
+ <label>演出時間<select id="duration"></select></label>
+ <button>設定して戻る</button>
+ <hr>
+ <label>再生する会話<select id="block"><option value="">ランダム10問</option></select></label>
+ <button value="restart">最初から再生</button>
+ </form>
+</dialog>
+</main>
+<script src="offline.js"></script>
+<script src="game.js"></script>
+</body></html>
