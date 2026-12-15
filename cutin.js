@@ -96,7 +96,7 @@ function paint(kind,n,ms){
  else word(0,895,210,0,0,0,-31);
  if(!bad&&n>1){
   g.save();g.translate(15,-h-77);g.transform(1,0,-.2,1,0,0);g.globalAlpha=ease(60,95);
-  g.fillStyle=ink;g.fillRect(-168,-35,336,69);g.fillStyle=color;g.font='italic 1000 51px Arial,sans-serif';g.textAlign='center';g.fillText(max?'MAX × 7':n+' COMBO',0,18);g.restore()
+  g.fillStyle=ink;g.fillRect(-168,-35,336,69);g.fillStyle=color;g.font='italic 1000 51px Arial,sans-serif';g.textAlign='center';g.fillText(n===stats.targets&&n>1?'MAX × '+n:n+' COMBO',0,18);g.restore()
  }
  for(let k=0;k<(max?3:lie||bad||lv>1?2:1);k++){
   const elapsed=ms-[0,bad?150:lie?91:150,297][k],f=clamp(elapsed/139);
@@ -107,7 +107,7 @@ function paint(kind,n,ms){
  if(max&&ms>297&&ms<392){g.globalAlpha=(392-ms)/190;g.fillStyle='#ffde6c';g.fillRect(-800,-700,1600,1400);g.globalAlpha=1}
 }
 
-function cutin(kind,n,reduced){
+function playCutin(kind,n,reduced){
  cancelAnimationFrame(frame);
  const start=performance.now();
  canvas.setAttribute('aria-label',kind==='bad'?'お前がエアプ！':kind==='lie'?'嘘乙！':'エアプ乙！');

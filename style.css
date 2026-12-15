@@ -125,4 +125,77 @@ dd{color:var(--lime)}
 }
 
 #reason{animation-delay:.28s;text-wrap:balance}
-#effect.bad #reason{margin-top:32px}
+
+/* ---- r2: 進行を止めない演出 ---- */
+#stage{position:relative}
+#effect{cursor:pointer}
+#effect.light{background:#080712d9}
+#effect.light #strike{width:92%}
+#effect.big{background:#080712f2}
+#reason{margin-top:14px;animation-delay:.12s}
+#reason p{margin:0}
+#reason q{display:block;margin-top:8px;font-size:13px;font-weight:normal;color:#bfe9ff}
+#reason q::before,#reason q::after{content:none}
+#effect.light #reason b{font-size:28px}
+
+/* 押せる吹き出しと、まもなく流れる吹き出し */
+.row.can .bubble{box-shadow:0 3px var(--ink),0 0 0 3px #b6f02a}
+.row.edge .bubble{animation:edge .7s ease-in-out infinite alternate}
+@keyframes edge{from{box-shadow:0 3px var(--ink),0 0 0 3px #ffb34a}to{box-shadow:0 3px var(--ink),0 0 0 3px #ffb34a33}}
+.row.pop .bubble{transform:scale(.94);background:var(--lime)}
+.row.pop.lie .bubble,.hit.lie .bubble{background:#5ff3ff}
+.row.claimed .bubble{background:#d8fbff;box-shadow:0 0 0 3px #19c3d6}
+.row.missed .bubble{background:#e9e6f0;border-style:dashed;text-decoration:underline wavy #ff6599 1px}
+.row.shake .bubble{animation:shake .32s}
+@keyframes shake{20%{translate:-7px 0}40%{translate:6px 0}60%{translate:-4px 0}80%{translate:2px 0}}
+.old.hit,.old.wrong,.old.missed{opacity:.7}
+
+/* 吹き出しの下に添える一言 */
+.note{margin:6px 0 0 6px;padding:6px 10px;border-radius:10px;font-size:13px;line-height:1.5;font-weight:bold;background:#1b1631;color:#f2eeff;animation:enter .18s ease-out;overflow-wrap:anywhere}
+.note b{display:inline-block;margin-right:7px;padding:0 6px;border-radius:4px;background:var(--lime);color:var(--ink);font-size:12px}
+.note.lie b{background:#5ff3ff}
+.note.miss{background:#4b4360}.note.miss b{background:#ff9bbb}
+.note.counter{background:#fff;color:var(--ink);border:2px solid #ff6599}.note.counter b{background:none;padding:0;margin-right:2px;color:#a72163}
+.note q{display:block;margin-top:3px;font-weight:normal;font-size:12px;opacity:.85}
+.note q::before,.note q::after{content:none}
+.note.counter q{color:#4a405e}
+@media(max-height:750px){.note{font-size:12px;padding:4px 8px}}
+
+/* 嘘の接続線 */
+#link{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2;transition:opacity .25s}
+#link.fade{opacity:0}
+#link path{fill:none;stroke:#19c3d6;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 4px #5ff3ff)}
+#link circle{fill:#5ff3ff;stroke:#0c091b;stroke-width:2}
+
+/* 開始画面のボタン */
+#daily{flex:0 0 40%;height:54px;font-size:16px;background:#32284d;color:var(--lime);border:2px solid var(--lime);box-shadow:0 4px #110d22}
+#daily:active{transform:translateY(3px);box-shadow:none}
+
+/* 結果画面 */
+#results{justify-content:safe center}
+#results>*{flex:none}
+#results .stamp{display:inline-block;padding:2px 14px;border:4px solid var(--lime);border-radius:8px;opacity:0;transform:rotate(-8deg) scale(2.6)}
+#results .stamp.on{animation:stamp .34s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes stamp{0%{opacity:0;transform:rotate(-8deg) scale(2.6)}60%{opacity:1;transform:rotate(-5deg) scale(.92)}100%{opacity:1;transform:rotate(-5deg) scale(1)}}
+#results .grid{font-size:22px;letter-spacing:2px;margin-top:10px}
+#results .share{width:100%;background:#ffffff12;border-radius:14px;padding:12px;margin:0 0 16px;font-size:13px}
+#results .share p{margin:0 0 6px;color:#d6cfee}
+#results .share pre{white-space:pre-wrap;text-align:left;margin:0 0 10px;font:12px/1.5 inherit;background:#0006;border-radius:8px;padding:8px}
+#results .share div{display:flex;gap:8px}
+#results .share button,#results .share a{flex:1;height:42px;font-size:15px;border-radius:10px;display:grid;place-items:center;text-decoration:none;font-weight:900}
+#results .share a{background:#fff;color:var(--ink);box-shadow:0 4px #999}
+.review{width:100%;text-align:left;margin-top:22px}
+.review h3{margin:0 0 8px;font-size:17px;color:var(--lime)}
+.review ol{list-style:none;margin:0;padding:0}
+.review li{display:flex;gap:10px;padding:10px 0;border-top:1px solid #ffffff24}
+.review .mark{font-size:18px;line-height:1.4}
+.review li>div{flex:1;min-width:0}
+.review small{display:block;font-size:11px;color:#a99fc8}
+.review b{font-size:15px}
+.review p{margin:3px 0 0;font-size:13px;line-height:1.5;color:#e6e1f8}
+.review .said{color:#c9c1e4}
+.review .said.bad{color:#ff9bbb}
+.review .st-air .said.bad,.review .st-lie .said.bad{color:var(--lime)}
+.review .why{color:#fff;font-weight:bold}
+.review .src a{color:#9fd7ff;margin-right:10px;font-size:12px}
+.review .st-none{opacity:.5}

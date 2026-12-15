@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>エアプ論破！｜インターネット老人会</title>
-<link rel="stylesheet" href="style.css?v=type1">
+<link rel="stylesheet" href="style.css?v=r2">
 <body>
 <aside>
  <div class="logo" aria-label="エアプ論破！">
@@ -33,12 +33,13 @@
 <section id="stage">
  <div id="feed"><div id="lines"></div></div>
  <div id="typing"></div>
+ <svg id="link" aria-hidden="true"></svg>
+ <div id="effect" hidden>
+  <div id="strike"><canvas id="cutin" width="1200" height="1560" role="img"></canvas></div>
+  <div id="reason"></div>
+ </div>
 </section>
-<footer><div id="hint"></div><div class="controls"><button id="auto" hidden aria-pressed="true">自動 ON</button><button id="next"></button></div></footer>
-<div id="effect" hidden>
- <div id="strike"><canvas id="cutin" width="1200" height="1560" role="img"></canvas></div>
- <div id="reason"></div>
-</div>
+<footer><div id="hint"></div><div class="controls"><button id="auto" hidden aria-pressed="true">自動 ON</button><button id="daily" hidden>今日のお題</button><button id="next"></button></div></footer>
 <div id="results" hidden></div>
 <dialog>
  <form method="dialog" id="profiles" hidden>
@@ -51,7 +52,7 @@
  <h2>デバッグ設定</h2>
  <label>チャット速度<select id="speed"></select></label>
  <label>論破できる直近の発言数<select id="limit"></select></label>
- <label>演出時間<select id="duration"></select></label>
+ <label>演出の長さ<select id="duration"></select></label>
  <button>設定して戻る</button>
  <hr>
  <label>再生する会話<select id="block"><option value="">ランダム10問</option></select></label>
@@ -59,8 +60,8 @@
  </form>
 </dialog>
 </main>
-<script src="offline.js"></script>
+<script src="offline.js?v=r2"></script>
 <script src="cutin-assets.js?v=type1"></script>
-<script src="cutin.js?v=type1"></script>
-<script src="game.js?v=type1"></script>
+<script src="cutin.js?v=r21"></script>
+<script src="game.js?v=r21"></script>
 </body></html>
