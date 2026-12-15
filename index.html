@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>エアプ論破！｜インターネット老人会</title>
-<link rel="stylesheet" href="style.css?v=impact2">
+<link rel="stylesheet" href="style.css?v=type1">
 <body>
 <aside>
  <div class="logo" aria-label="エアプ論破！">
@@ -36,35 +36,7 @@
 </section>
 <footer><div id="hint"></div><div class="controls"><button id="auto" hidden aria-pressed="true">自動 ON</button><button id="next"></button></div></footer>
 <div id="effect" hidden>
- <div id="strike">
-  <svg viewBox="0 0 420 176" aria-hidden="true" class="impactArt">
-   <defs>
-    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
-     <circle cx="3" cy="3" r="1.6" fill="#18112a"/>
-    </pattern>
-    <path id="blast" d="M-50 33 86 45 69 9 131 47 197 32 186 46 328 29 371 1 362 33 472 12 414 72 459 75 396 97 481 132 332 126 359 163 284 132 120 145 135 130 45 171 67 139 -48 155 2 110 -40 96 19 79Z"/>
-    <path id="spark" d="M0-25 5-6 19 0 5 5 0 25-5 5-19 0-5-6Z"/>
-   </defs>
-   <g class="slice">
-    <use href="#blast" fill="currentColor" stroke="#120d24" stroke-width="9" stroke-linejoin="round"/>
-    <use href="#blast" fill="url(#dots)" opacity=".36"/>
-    <path fill="#6f39dc" d="M-20 61 249 41 206 54 463 38 390 99 459 114 94 138 105 129 -35 137Z"/>
-    <path fill="#120d24" d="M-40 47 71 62 47 49 330 43 306 50 454 36 381 94 489 117 156 124 127 135 -28 119 56 97Z"/>
-    <path fill="#fff" d="M-40 40 163 53 10 51ZM470 17 259 47 404 34ZM457 134 275 124 437 125ZM-30 151 113 125 5 139Z"/>
-   </g>
-   <g class="verdict" text-anchor="middle" stroke-linejoin="round">
-    <text id="banner" x="222" y="117"></text>
-    <use href="#banner" stroke="currentColor" stroke-width="10" transform="translate(-2 6)"/>
-    <use href="#banner" stroke="#120d24" stroke-width="8"/>
-    <use href="#banner" stroke="white" stroke-width="2.5" fill="white"/>
-   </g>
-   <g class="spark" fill="white" stroke="#160f28" stroke-width="3">
-    <use href="#spark" transform="translate(38 120) scale(.84)"/>
-    <use href="#spark" transform="translate(374 48)"/>
-    <use href="#spark" transform="translate(398 30) scale(.47)"/>
-   </g>
-  </svg>
- </div>
+ <div id="strike"><canvas id="cutin" width="1200" height="1560" role="img"></canvas></div>
  <div id="reason"></div>
 </div>
 <div id="results" hidden></div>
@@ -88,5 +60,7 @@
 </dialog>
 </main>
 <script src="offline.js"></script>
-<script src="game.js?v=impact1"></script>
+<script src="cutin-assets.js?v=type1"></script>
+<script src="cutin.js?v=type1"></script>
+<script src="game.js?v=type1"></script>
 </body></html>

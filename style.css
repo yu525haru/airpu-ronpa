@@ -62,26 +62,12 @@ footer button:active,dialog button:active,#results button:active{transform:trans
 #next.playing::before{content:"▶▶";color:var(--lime);letter-spacing:-3px;margin-right:12px}
 #effect,#results{position:absolute;inset:0;background:#151129b8;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:3}
 [hidden]{display:none!important}
-#effect{--accent:var(--lime);--tilt:-7deg;color:var(--accent);background:linear-gradient(#15112977,#110a28da 48%,#110a28ca 72%,#15112977);isolation:isolate;overflow:hidden;animation:dim .23s both}
+#effect{--accent:var(--lime);background:#080712;isolation:isolate;overflow:hidden}
 #effect.lie,.hit.lie{--lime:#5ff3ff}
-#effect.lie{--tilt:4deg}
-#effect.bad{--accent:#ff719a;--tilt:-3deg}
-#strike{width:100%;position:relative;transform:rotate(var(--tilt));flex:none}
-#strike::before,#strike::after{content:"";position:absolute;pointer-events:none;z-index:-1}
-#strike::before{inset:-170% -60%;background:repeating-conic-gradient(currentColor 0 1deg,transparent 1.2deg 6deg,currentColor 6.2deg 6.5deg,transparent 6.6deg 14deg);mask-image:radial-gradient(ellipse closest-side,#000 8%,transparent 83%);opacity:.32;animation:rays .44s ease-out}
-#strike::after{width:62%;aspect-ratio:1;top:50%;left:50%;translate:-50% -50%;border:10px solid;border-radius:50%;box-shadow:0 0 0 6px #ffffffb0,0 0 35px;animation:ring .39s ease-out both}
-.impactArt{display:block;width:100%;overflow:visible}
-.slice,.spark,.verdict{transform-origin:center}
-.slice{animation:cut .22s cubic-bezier(.12,.82,.15,1) both}
-.verdict{font:1000 75px "Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;letter-spacing:-6px;transform:skewX(-11deg);animation:slam .31s both}
-.lie .verdict{font-size:92px;animation-name:stamp}
-.lie .slice{animation-name:stamp}
-.spark{animation:glint .45s .08s both}
-.hot .spark{filter:drop-shadow(0 0 7px currentColor)}
-.hot #strike::before{opacity:.55}
-.hot #strike::after{animation-iteration-count:2;animation-duration:.31s}
-.bad .verdict{font-size:59px;animation:stamp .22s both}
-.bad .spark,.bad #strike::after,.bad #strike::before{display:none}
+#effect.bad{--accent:#ff719a;background:#16080f}
+#effect.finish{--accent:#ffcf32}
+#strike{position:relative;flex:none;width:100%;aspect-ratio:2.05;pointer-events:none}
+#cutin{position:absolute;top:50%;left:0;transform:translateY(-50%);width:100%;height:auto;mask-image:linear-gradient(transparent,#000 20% 80%,transparent);-webkit-mask-image:linear-gradient(transparent,#000 20% 80%,transparent)}
 .controls{display:flex;gap:10px}
 #auto{flex:0 0 32%;height:45px;font-size:14px;background:#32284d;color:white;border:1px solid #83749d;box-shadow:0 4px #110d22}
 #auto[aria-pressed=true]{color:var(--lime);border-color:var(--lime)}
@@ -91,11 +77,6 @@ footer button:active,dialog button:active,#results button:active{transform:trans
 #reason span{background:var(--ink);font-size:17px;color:white;padding:2px 7px;letter-spacing:0;animation:payoff .23s .21s both}
 .hot #reason span{background:#6225ce}
 .bad #reason b{font:bold clamp(12px,3.6vw,16px)/2.1 sans-serif;letter-spacing:0;margin-top:-15px;padding:0 8px}
-/* 画面振動ではページのスクロール領域を広げない。 */
-body:has(>main.shake,>main.thump){overflow:hidden}
-.shake{animation:shake .21s}
-.thump{animation:thump .24s}
-.shard{position:absolute;pointer-events:none;z-index:4;width:13px;height:22px;clip-path:polygon(0 0,100% 22%,35% 100%);animation:burst .41s cubic-bezier(.08,.65,.27,1) forwards}
 dialog{width:min(92vw,400px);border:3px solid;border-radius:20px;color:var(--ink);padding:22px}
 dialog::backdrop{background:#120b27cc}
 h2{margin:0 0 14px}
@@ -113,26 +94,15 @@ dd{color:var(--lime)}
 #results .debug{background:none;box-shadow:none;color:#d6cfee;font-size:13px;margin-top:6px;height:36px}
 @keyframes enter{from{opacity:0;translate:8px 0}}
 @keyframes dot{to{translate:0 -5px;opacity:.4}}
-@keyframes shake{12%{translate:7px -3px}30%{translate:-5px 2px}50%{translate:3px 0}75%{translate:-2px 0}}
-@keyframes thump{15%{translate:0 8px}35%{translate:0 -4px}63%{translate:0 3px}80%{translate:0 -1px}}
-@keyframes dim{from{background-color:transparent;opacity:.28}50%{opacity:1}}
-@keyframes cut{from{translate:-105% 0;scale:1 .32}55%{scale:1 1.15}}
-@keyframes slam{from{scale:1.85;translate:28% 0;opacity:0}32%{scale:.9 1.08;translate:-2% 0;opacity:1}60%{scale:1.07 .97}82%{scale:.99}}
-@keyframes stamp{from{scale:1.7;translate:0 -36%;opacity:0}31%{scale:1.1 .77;translate:0 6%;opacity:1}64%{scale:.97 1.09;translate:0 -2%}}
-@keyframes rays{from{scale:.4;opacity:0}28%{opacity:.85}}
-@keyframes ring{from{scale:.14;opacity:1}to{scale:2.3;opacity:0}}
-@keyframes glint{from{scale:.65;opacity:0}44%{scale:1.08;opacity:1}}
 @keyframes reveal{from{translate:0 15px;opacity:0}}
 @keyframes payoff{from{scale:.55;opacity:0}52%{scale:1.15}78%{scale:.98}}
-@keyframes burst{from{scale:1.3}to{translate:var(--x) var(--y);rotate:310deg;scale:.3;opacity:0}}
 @media(max-height:430px){
  #strike{width:min(100%,75dvh)}
  #reason{margin-top:19px;font-size:14px;padding-bottom:9px}
  #reason b{font-size:25px;margin-top:-15px;margin-bottom:4px}
 }
 @media(prefers-reduced-motion:reduce){
- #effect,#effect *,#strike::before{animation:none!important}
- #strike::after{display:none}
+ #effect *{animation:none!important}
 }
 @media(max-width:840px){
  aside{display:none}
@@ -153,3 +123,6 @@ dd{color:var(--lime)}
  .hud{padding:2px 0}.hud b,#life{height:23px;line-height:23px}
  header{padding-block:0}#results{justify-content:safe center}#results button{flex:none}
 }
+
+#reason{animation-delay:.28s;text-wrap:balance}
+#effect.bad #reason{margin-top:32px}
